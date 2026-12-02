@@ -3,7 +3,9 @@ package com.margelo.nitro.visioncameraocr
 import android.graphics.Rect
 import android.net.Uri
 import android.util.Log
+import androidx.annotation.Keep
 import com.bearblock.visioncameraocr.OcrNativeHelper
+import com.facebook.proguard.annotations.DoNotStrip
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
@@ -13,6 +15,8 @@ import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.Promise
 import java.io.File
 
+@Keep
+@DoNotStrip
 class HybridOcrProcessor : HybridOcrProcessorSpec() {
   private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
